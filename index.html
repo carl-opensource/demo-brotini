@@ -320,7 +320,7 @@ const cv=document.getElementById("gl"),hero=document.getElementById("hero");
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){}
 if(R){
 const mob=()=>innerWidth<820;
-R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd8e3ec,90,420);
 const cam=new THREE.PerspectiveCamera(34,1,1,2000);
 let sd=21;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -330,9 +330,12 @@ const P=new Uint8Array(512);for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){
 const fade=t=>t*t*(3-2*t);
 function vn(x,y){const X=Math.floor(x)&255,Y=Math.floor(y)&255,xf=x-Math.floor(x),yf=y-Math.floor(y);const a=P[P[X]+Y]/255,b=P[P[X+1]+Y]/255,c=P[P[X]+Y+1]/255,d=P[P[X+1]+Y+1]/255;const u=fade(xf),v=fade(yf);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 function fbm(x,y){let s=0,a=.5,f=1;for(let i=0;i<5;i++){s+=a*vn(x*f,y*f);f*=2.03;a*=.5}return s}
-function marble(sz,tint){const c=document.createElement("canvas");c.width=c.height=sz;const x=c.getContext("2d"),im=x.createImageData(sz,sz),d=im.data;const k=8/sz;
- for(let j=0;j<sz;j++)for(let i=0;i<sz;i++){const n=fbm(i*k,j*k);const v=Math.abs(Math.sin((i*k*1.3+j*k*.7)+n*7.5));const vein=Math.pow(v,.22);const fine=Math.pow(Math.abs(Math.sin((i*k*3.1-j*k*1.9)+fbm(i*k*2+9,j*k*2)*9)),.12);
-  let g=226+20*n;g*=.62+.38*vein;g*=.9+.1*fine;const o=(j*sz+i)*4;d[o]=Math.min(255,g*tint[0]);d[o+1]=Math.min(255,g*tint[1]);d[o+2]=Math.min(255,g*tint[2]);d[o+3]=255}
+function marble(sz,tint){const c=document.createElement("canvas");c.width=c.height=sz;const x=c.getContext("2d"),im=x.createImageData(sz,sz),d=im.data;const k=6/sz;
+ for(let j=0;j<sz;j++)for(let i=0;i<sz;i++){const n=fbm(i*k,j*k),n2=fbm(i*k*2.3+7,j*k*2.3+3);
+  const t1=Math.sin(i*k*.9+j*k*.55+n*6.2),t2=Math.sin(i*k*2.2-j*k*1.4+n2*8.5+1.7);
+  const v1=1-Math.min(1,Math.abs(t1)/.07),v2=1-Math.min(1,Math.abs(t2)/.035);
+  let g=246-10*n-58*Math.max(0,v1)*(.45+.55*n2)-30*Math.max(0,v2)*n;const o=(j*sz+i)*4;
+  d[o]=Math.min(255,g*tint[0]);d[o+1]=Math.min(255,g*tint[1]);d[o+2]=Math.min(255,g*tint[2]*1.01);d[o+3]=255}
  x.putImageData(im,0,0);return c}
 const mc=marble(512,[1,1,1.01]);
 const mt=new THREE.CanvasTexture(mc);mt.wrapS=mt.wrapT=THREE.RepeatWrapping;mt.repeat.set(.08,.08);mt.colorSpace=THREE.SRGBColorSpace;mt.anisotropy=8;
@@ -340,9 +343,9 @@ const mMat=new THREE.MeshStandardMaterial({map:mt,roughness:.62,metalness:0,colo
 
 /* Apuane skyline in haze */
 function ridge(z,h,col,seed){const N=220,Pp=[],I=[];for(let i=0;i<=N;i++){const x=-900+1800*i/N;const y=h*(.45+.55*fbm(i*.07+seed,seed))*(1-.3*Math.abs(x)/900);Pp.push(x,-5,z,x,y,z)}for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(Pp,3));g.setIndex(I);return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,fog:false}))}
-scene.add(ridge(-420,170,0xc3d2de,3),ridge(-330,120,0xaebfcd,11),ridge(-250,70,0x99abb9,17));
+scene.add(ridge(-520,120,0xc9d6e1,3),ridge(-430,85,0xb8c8d5,11),ridge(-350,52,0xa6b8c6,17));
 /* marble terrace scars on the far mountains: white streaks */
-for(let i=0;i<9;i++){const w=20+rnd()*40,h=6+rnd()*14;const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xe9eef2,fog:false,transparent:true,opacity:.75}));p.position.set(-300+rnd()*600,25+rnd()*55,-329);scene.add(p)}
+
 /* floor */
 const ft=new THREE.CanvasTexture(marble(512,[.94,.95,.96]));ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(6,6);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
 const floor=new THREE.Mesh(new THREE.CircleGeometry(160,80),new THREE.MeshStandardMaterial({map:ft,roughness:.35,metalness:0,color:0xdfe3e7}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
@@ -357,12 +360,12 @@ const rim=new THREE.DirectionalLight(0xcfe0ff,1.2);rim.position.set(50,30,-40);s
 
 /* the stele: five faces, five showrooms, names carved */
 const SH=["Volkswagen","Audi","Škoda","Audi :plus","Omoda | Jaecoo"];const SUB=["Massa, via Aurelia Ovest","Massa, via degli Unni","Massa, via Aurelia Ovest","La Spezia, via O.T.O.","Massa, via degli Oliveti"];
-const HT=15,RR=5.2,FW=2*RR*Math.sin(Math.PI/5),AP=RR*Math.cos(Math.PI/5);
+const HT=13,RR=6.4,FW=2*RR*Math.sin(Math.PI/5),AP=RR*Math.cos(Math.PI/5);
 function carve(name,sub,seed){const cw=512,ch=Math.round(512*HT/FW);const c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d");
  const base=marble(256,[1,1,1.01]);for(let yy=0;yy<ch;yy+=256)for(let xx=0;xx<cw;xx+=256)x.drawImage(base,xx,yy);
  /* height mask */
  const m=document.createElement("canvas");m.width=cw;m.height=ch;const mx2=m.getContext("2d");mx2.fillStyle="#000";mx2.fillRect(0,0,cw,ch);mx2.fillStyle="#fff";mx2.textAlign="center";mx2.textBaseline="middle";
- const words=name.split(" | ");let fs=name.length>9?78:96;mx2.font=`600 ${fs}px "Bodoni Moda", serif`;
+ const words=name.split(" | ");let fs=name.length>9?72:92;mx2.font=`600 ${fs}px "Bodoni Moda", serif`;
  words.forEach((w,i)=>mx2.fillText(w,cw/2,ch*.36+i*fs*1.05-(words.length-1)*fs*.5));
  mx2.fillRect(cw*.3,ch*.36+fs*.95+(words.length-1)*fs*.5,cw*.4,4);
  mx2.font=`600 26px Figtree, sans-serif`;mx2.fillText(sub.toUpperCase(),cw/2,ch*.36+fs*1.45+(words.length-1)*fs*.5);
@@ -402,7 +405,7 @@ const t0=performance.now();let last=t0;const cp=new THREE.Vector3(0,30,80),cl=ne
 function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
  const i=window.__s||0;const tgt=-i/5*Math.PI*2+Math.sin(t*.35)*.16-.18;let d=tgt-rot;d=Math.atan2(Math.sin(d),Math.cos(d));rot+=d*Math.min(1,dt*2.4);stele.rotation.y=rot;
  const intro=Math.min(1,t/4),e=1-Math.pow(1-intro,3);
- const dist=mob()?52:36;cp.set(4+mx*3,(mob()?12:9.5)+(1-e)*18-my*1.5,dist+(1-e)*30);cl.set(0,mob()?9:8.6,0);
+ const dist=mob()?58:40;cp.set(5+mx*3,(mob()?11:8.5)+(1-e)*18-my*1.5,dist+(1-e)*30);cl.set(0,mob()?9:7.6,0);
  cam.position.copy(cp);cam.lookAt(cl);
  dots.rotation.y=t*.02;dots.position.y=Math.sin(t*.3)*.3;
  R.render(scene,cam)}function loop(){if(vis)frame();requestAnimationFrame(loop)}

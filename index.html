@@ -335,7 +335,7 @@ function marble(sz,tint){const c=document.createElement("canvas");c.width=c.heig
   let g=226+20*n;g*=.62+.38*vein;g*=.9+.1*fine;const o=(j*sz+i)*4;d[o]=Math.min(255,g*tint[0]);d[o+1]=Math.min(255,g*tint[1]);d[o+2]=Math.min(255,g*tint[2]);d[o+3]=255}
  x.putImageData(im,0,0);return c}
 const mc=marble(512,[1,1,1.01]);
-const mt=new THREE.CanvasTexture(mc);mt.wrapS=mt.wrapT=THREE.RepeatWrapping;mt.repeat.set(.05,.05);mt.colorSpace=THREE.SRGBColorSpace;mt.anisotropy=8;
+const mt=new THREE.CanvasTexture(mc);mt.wrapS=mt.wrapT=THREE.RepeatWrapping;mt.repeat.set(.08,.08);mt.colorSpace=THREE.SRGBColorSpace;mt.anisotropy=8;
 const mMat=new THREE.MeshStandardMaterial({map:mt,roughness:.62,metalness:0,color:0xffffff});
 
 /* quarry: stacked angular terraces of marble */
@@ -386,14 +386,14 @@ const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<500;i++)dp.push((rnd()-.
 const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.35,transparent:true,opacity:.55,depthWrite:false}));scene.add(dots);
 
 let W=0,H=0;
-function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,H*.12,W,H);else cam.setViewOffset(W,H,-W*.12,0,W,H);cam.updateProjectionMatrix()}
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,H*.12,W,H);else cam.setViewOffset(W,H,-W*.02,0,W,H);cam.updateProjectionMatrix()}
 addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 const t0=performance.now();let last=t0;const cp=new THREE.Vector3(30,120,240),cl=new THREE.Vector3(0,20,0),tp=new THREE.Vector3(),tl=new THREE.Vector3();
 function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
  const b=blocks[window.__s||0];const intro=Math.min(1,t/4.5),e=1-Math.pow(1-intro,3);
- if(b){const a=b.ry,dist=mob()?78:52;tp.set(b.x+Math.sin(a)*dist+Math.cos(t*.12)*3,16+(1-e)*60,b.z+Math.cos(a)*dist+(1-e)*120);tl.set(b.x*.85,10,b.z-26)}
+ if(b){const a=b.ry*.6,dist=mob()?150:105;tp.set(b.x*.55+Math.sin(a)*dist+Math.cos(t*.12)*4,34+(1-e)*70,b.z+Math.cos(a)*dist+(1-e)*120);tl.set(b.x*.45,12,b.z-40)}
  const k=Math.min(1,dt*1.6);cp.lerp(tp,k);cl.lerp(tl,k);
  cam.position.set(cp.x+mx*6,cp.y-my*3,cp.z);cam.lookAt(cl);
  dots.rotation.y=t*.01;

@@ -321,7 +321,7 @@ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"h
 if(R){
 const mob=()=>innerWidth<820;
 R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xc9dbea,160,520);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd8e3ec,90,420);
 const cam=new THREE.PerspectiveCamera(34,1,1,2000);
 let sd=21;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 
@@ -338,67 +338,74 @@ const mc=marble(512,[1,1,1.01]);
 const mt=new THREE.CanvasTexture(mc);mt.wrapS=mt.wrapT=THREE.RepeatWrapping;mt.repeat.set(.08,.08);mt.colorSpace=THREE.SRGBColorSpace;mt.anisotropy=8;
 const mMat=new THREE.MeshStandardMaterial({map:mt,roughness:.62,metalness:0,color:0xffffff});
 
-/* quarry: stacked angular terraces of marble */
-const LV=12,STEP=3.4;const terr=new THREE.Group();scene.add(terr);
-for(let k=0;k<LV;k++){const R0=78*Math.pow(1-k/(LV+1.5),1.05),cz=-45-k*2.6,cx=-k*.8;const n=15+Math.floor(rnd()*5);const sh=new THREE.Shape();
- for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd()*.12;let r=R0*(.86+.24*rnd());if(Math.sin(a)>.55)r*=.93;const x=cx+Math.cos(a)*r*1.3,y=-(cz+Math.sin(a)*r*.75);i?sh.lineTo(x,y):sh.moveTo(x,y)}
- sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:STEP,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);
- const m=new THREE.Mesh(g,mMat);m.position.y=k*STEP;m.castShadow=m.receiveShadow=true;terr.add(m)}
-/* rock spine behind: darker grey ridges for the Apuane skyline */
-function ridge(z,h,col,seed){const N=200,Pp=[],I=[];for(let i=0;i<=N;i++){const x=-700+1400*i/N;const y=h*(.55+.45*fbm(i*.06+seed,seed))*(1-.35*Math.abs(x)/700);Pp.push(x,-5,z,x,y,z)}for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(Pp,3));g.setIndex(I);return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,fog:true}))}
-scene.add(ridge(-260,150,0x8fa4b6,3),ridge(-170,105,0x6f8596,11));
-/* green slopes + ground */
-const gg=new THREE.PlaneGeometry(900,900,120,120);gg.rotateX(-Math.PI/2);const gp=gg.attributes.position,gc=[];
-for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i);const d=Math.hypot(x/1.3,(z+45)/.75);let y=-1;const hill=Math.max(0,1-Math.max(0,d-84)/140)*22*fbm(x*.02,z*.02);y+=(d>80?hill:-.5)+(z<-110?Math.max(0,(-110-z))*.3*fbm(x*.01+4,z*.01):0);if(z>5&&Math.abs(x)<120)y=Math.min(y,-.8);gp.setY(i,y);const f=.55+.45*fbm(x*.05,z*.05);gc.push(.2*f,.3*f,.17*f)}
-gg.setAttribute("color",new THREE.Float32BufferAttribute(gc,3));gg.computeVertexNormals();
-const ground=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));ground.receiveShadow=true;scene.add(ground);
-/* the quarry yard in front: pale gravel */
-const yard=new THREE.Mesh(new THREE.CircleGeometry(95,64),new THREE.MeshStandardMaterial({map:mt,color:0xe6e3dd,roughness:.95}));yard.rotation.x=-Math.PI/2;yard.position.set(0,-.6,30);yard.scale.set(1.3,1,.6);yard.receiveShadow=true;scene.add(yard);
-/* sea */
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(3000,1400),new THREE.MeshStandardMaterial({color:0x3d7fb8,roughness:.25,metalness:.2}));sea.rotation.x=-Math.PI/2;sea.position.set(0,-.4,820);scene.add(sea);
-
-/* sky */
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(1200,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
- vertexShader:`varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);gl_Position.z=gl_Position.w;}`,
- fragmentShader:`varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.);vec3 c=mix(vec3(.86,.91,.95),vec3(.38,.6,.85),pow(h,.55));gl_FragColor=vec4(c,1.);
+/* Apuane skyline in haze */
+function ridge(z,h,col,seed){const N=220,Pp=[],I=[];for(let i=0;i<=N;i++){const x=-900+1800*i/N;const y=h*(.45+.55*fbm(i*.07+seed,seed))*(1-.3*Math.abs(x)/900);Pp.push(x,-5,z,x,y,z)}for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(Pp,3));g.setIndex(I);return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,fog:false}))}
+scene.add(ridge(-420,170,0xc3d2de,3),ridge(-330,120,0xaebfcd,11),ridge(-250,70,0x99abb9,17));
+/* marble terrace scars on the far mountains: white streaks */
+for(let i=0;i<9;i++){const w=20+rnd()*40,h=6+rnd()*14;const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xe9eef2,fog:false,transparent:true,opacity:.75}));p.position.set(-300+rnd()*600,25+rnd()*55,-329);scene.add(p)}
+/* floor */
+const ft=new THREE.CanvasTexture(marble(512,[.94,.95,.96]));ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(6,6);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
+const floor=new THREE.Mesh(new THREE.CircleGeometry(160,80),new THREE.MeshStandardMaterial({map:ft,roughness:.35,metalness:0,color:0xdfe3e7}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const fade2=new THREE.Mesh(new THREE.RingGeometry(60,600,80),new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:`varying vec2 vU;void main(){vU=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vU;void main(){float r=length(vU);float a=smoothstep(60.,150.,r);gl_FragColor=vec4(vec3(.86,.91,.95),a);
 #include <colorspace_fragment>
-}`})));
+}`}));fade2.rotation.x=-Math.PI/2;fade2.position.y=.02;scene.add(fade2);
 
 /* light */
-const sun=new THREE.DirectionalLight(0xfff3e2,3.1);sun.position.set(-90,140,110);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-130,right:130,top:110,bottom:-110,far:500});sun.shadow.bias=-.0005;sun.shadow.normalBias=.4;scene.add(sun);
-scene.add(new THREE.HemisphereLight(0xcfe2f5,0x5b6a4c,1.05));
+const sun=new THREE.DirectionalLight(0xfff1de,3.4);sun.position.set(-60,48,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:200});sun.shadow.bias=-.0004;sun.shadow.radius=6;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xdbe8f5,0x8d969e,1.1));
+const rim=new THREE.DirectionalLight(0xcfe0ff,1.2);rim.position.set(50,30,-40);scene.add(rim);
 
-/* five marble blocks with engraved names */
-const SH=["Volkswagen","Audi","Škoda","Audi :plus","Omoda | Jaecoo"];const SUB=["Massa","Massa","Massa","La Spezia","Massa"];
-function face(name,sub){const c=document.createElement("canvas");c.width=1024;c.height=640;const x=c.getContext("2d");x.drawImage(mc,0,0,512,512,0,0,1024,640);
- x.textAlign="center";x.textBaseline="middle";const fs=name.length>10?118:150;
- x.font=`600 ${fs}px "Bodoni Moda", serif`;x.fillStyle="rgba(255,255,255,.55)";x.fillText(name,514,300);x.fillStyle="rgba(70,74,80,.85)";x.fillText(name,510,296);
- x.font=`600 44px Figtree, sans-serif`;x.fillStyle="rgba(70,74,80,.7)";x.fillText(sub.toUpperCase(),512,440);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-const blocks=[];const BX=[[-44,40,.26],[-22,47,.1],[0,50,0],[22,47,-.1],[44,40,-.26]];
-function buildBlocks(){blocks.forEach(b=>scene.remove(b.m));blocks.length=0;
- SH.forEach((n,i)=>{const w=13,h=8,dpt=7;const fm=new THREE.MeshStandardMaterial({map:face(n,SUB[i]),roughness:.5});const side=mMat;
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dpt),[side,side,side,side,fm,side]);const [x,z,ry]=BX[i];m.position.set(x,h/2-.6,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m);blocks.push({m,x,z,ry})})}
-buildBlocks();document.fonts&&document.fonts.ready.then(buildBlocks);
+/* the stele: five faces, five showrooms, names carved */
+const SH=["Volkswagen","Audi","Škoda","Audi :plus","Omoda | Jaecoo"];const SUB=["Massa, via Aurelia Ovest","Massa, via degli Unni","Massa, via Aurelia Ovest","La Spezia, via O.T.O.","Massa, via degli Oliveti"];
+const HT=15,RR=5.2,FW=2*RR*Math.sin(Math.PI/5),AP=RR*Math.cos(Math.PI/5);
+function carve(name,sub,seed){const cw=512,ch=Math.round(512*HT/FW);const c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d");
+ const base=marble(256,[1,1,1.01]);for(let yy=0;yy<ch;yy+=256)for(let xx=0;xx<cw;xx+=256)x.drawImage(base,xx,yy);
+ /* height mask */
+ const m=document.createElement("canvas");m.width=cw;m.height=ch;const mx2=m.getContext("2d");mx2.fillStyle="#000";mx2.fillRect(0,0,cw,ch);mx2.fillStyle="#fff";mx2.textAlign="center";mx2.textBaseline="middle";
+ const words=name.split(" | ");let fs=name.length>9?78:96;mx2.font=`600 ${fs}px "Bodoni Moda", serif`;
+ words.forEach((w,i)=>mx2.fillText(w,cw/2,ch*.36+i*fs*1.05-(words.length-1)*fs*.5));
+ mx2.fillRect(cw*.3,ch*.36+fs*.95+(words.length-1)*fs*.5,cw*.4,4);
+ mx2.font=`600 26px Figtree, sans-serif`;mx2.fillText(sub.toUpperCase(),cw/2,ch*.36+fs*1.45+(words.length-1)*fs*.5);
+ const md=mx2.getImageData(0,0,cw,ch).data;
+ /* darken carved letters on color map */
+ const cd=x.getImageData(0,0,cw,ch);for(let i=0;i<cw*ch;i++){const v=md[i*4]/255;if(v>0){const k=1-v*.38;cd.data[i*4]*=k;cd.data[i*4+1]*=k;cd.data[i*4+2]*=k}}x.putImageData(cd,0,0);
+ /* normal map from blurred mask */
+ const bl=document.createElement("canvas");bl.width=cw;bl.height=ch;const bx=bl.getContext("2d");bx.filter="blur(2.2px)";bx.drawImage(m,0,0);const bd=bx.getImageData(0,0,cw,ch).data;
+ const nc=document.createElement("canvas");nc.width=cw;nc.height=ch;const nx=nc.getContext("2d"),nd=nx.createImageData(cw,ch);
+ const H=(X,Y)=>bd[((Math.min(ch-1,Math.max(0,Y)))*cw+Math.min(cw-1,Math.max(0,X)))*4]/255;
+ for(let Y=0;Y<ch;Y++)for(let X=0;X<cw;X++){const dx=(H(X+1,Y)-H(X-1,Y))*3.2,dy=(H(X,Y+1)-H(X,Y-1))*3.2;const l=Math.hypot(dx,dy,1),o=(Y*cw+X)*4;nd.data[o]=(dx/l*.5+.5)*255;nd.data[o+1]=(-dy/l*.5+.5)*255;nd.data[o+2]=(1/l*.5+.5)*255;nd.data[o+3]=255}
+ nx.putImageData(nd,0,0);
+ const t1=new THREE.CanvasTexture(c);t1.colorSpace=THREE.SRGBColorSpace;t1.anisotropy=8;const t2=new THREE.CanvasTexture(nc);
+ return new THREE.MeshPhysicalMaterial({map:t1,normalMap:t2,normalScale:new THREE.Vector2(1.4,1.4),roughness:.42,clearcoat:.35,clearcoatRoughness:.3})}
+const stele=new THREE.Group();scene.add(stele);
+const capT=new THREE.CanvasTexture(marble(256,[1,1,1.01]));capT.colorSpace=THREE.SRGBColorSpace;
+const capM=new THREE.MeshPhysicalMaterial({map:capT,roughness:.4,clearcoat:.3});
+function buildStele(){while(stele.children.length)stele.remove(stele.children[0]);
+ SH.forEach((n,i)=>{const a=i/5*Math.PI*2;const p=new THREE.Mesh(new THREE.PlaneGeometry(FW,HT),carve(n,SUB[i],i));p.position.set(Math.sin(a)*AP,HT/2,Math.cos(a)*AP);p.rotation.y=a;p.castShadow=p.receiveShadow=true;stele.add(p)});
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(RR,RR,.02,5,1),capM);cap.rotation.y=Math.PI/5;cap.position.y=HT;cap.castShadow=true;stele.add(cap);
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(RR*.99,RR*.99,HT,5,1),capM);core.rotation.y=Math.PI/5;core.position.y=HT/2;core.castShadow=true;stele.add(core);
+ const pl=new THREE.Mesh(new THREE.CylinderGeometry(RR*1.45,RR*1.55,1.1,5,1),capM);pl.rotation.y=Math.PI/5;pl.position.y=.55;pl.castShadow=pl.receiveShadow=true;stele.add(pl);
+ stele.children.forEach(o=>{o.position.y+=1.1})}
+buildStele();document.fonts&&document.fonts.ready.then(buildStele);
+/* raw blocks scattered, quarry yard */
+for(let i=0;i<7;i++){const w=2+rnd()*4,h=1.5+rnd()*3,d=2+rnd()*3;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),capM);const a=rnd()*Math.PI*2,r=16+rnd()*26;b.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r-8);b.rotation.y=rnd()*3;b.castShadow=b.receiveShadow=true;scene.add(b)}
 
-/* dust motes */
-const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<500;i++)dp.push((rnd()-.5)*160,rnd()*40,(rnd()-.5)*120+20);dg.setAttribute("position",new THREE.Float32BufferAttribute(dp,3));
-const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.35,transparent:true,opacity:.55,depthWrite:false}));scene.add(dots);
-
+/* dust motes in the light */
+const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<700;i++)dp.push((rnd()-.5)*50,rnd()*24,(rnd()-.5)*40);dg.setAttribute("position",new THREE.Float32BufferAttribute(dp,3));
+const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.09,transparent:true,opacity:.7,depthWrite:false}));scene.add(dots);
 let W=0,H=0;
-function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,H*.12,W,H);else cam.setViewOffset(W,H,-W*.02,0,W,H);cam.updateProjectionMatrix()}
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,H*.12,W,H);else cam.setViewOffset(W,H,-W*.035,0,W,H);cam.updateProjectionMatrix()}
 addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
-const t0=performance.now();let last=t0;const cp=new THREE.Vector3(30,120,240),cl=new THREE.Vector3(0,20,0),tp=new THREE.Vector3(),tl=new THREE.Vector3();
+const t0=performance.now();let last=t0;const cp=new THREE.Vector3(0,30,80),cl=new THREE.Vector3(0,8,0);let rot=0;
 function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
- const b=blocks[window.__s||0];const intro=Math.min(1,t/4.5),e=1-Math.pow(1-intro,3);
- if(b){const a=b.ry*.6,dist=mob()?150:105;tp.set(b.x*.55+Math.sin(a)*dist+Math.cos(t*.12)*4,34+(1-e)*70,b.z+Math.cos(a)*dist+(1-e)*120);tl.set(b.x*.45,12,b.z-40)}
- const k=Math.min(1,dt*1.6);cp.lerp(tp,k);cl.lerp(tl,k);
- cam.position.set(cp.x+mx*6,cp.y-my*3,cp.z);cam.lookAt(cl);
- dots.rotation.y=t*.01;
- R.render(scene,cam)}
-function loop(){if(vis)frame();requestAnimationFrame(loop)}
+ const i=window.__s||0;const tgt=-i/5*Math.PI*2+Math.sin(t*.35)*.16-.18;let d=tgt-rot;d=Math.atan2(Math.sin(d),Math.cos(d));rot+=d*Math.min(1,dt*2.4);stele.rotation.y=rot;
+ const intro=Math.min(1,t/4),e=1-Math.pow(1-intro,3);
+ const dist=mob()?52:36;cp.set(4+mx*3,(mob()?12:9.5)+(1-e)*18-my*1.5,dist+(1-e)*30);cl.set(0,mob()?9:8.6,0);
+ cam.position.copy(cp);cam.lookAt(cl);
+ dots.rotation.y=t*.02;dots.position.y=Math.sin(t*.3)*.3;
+ R.render(scene,cam)}function loop(){if(vis)frame();requestAnimationFrame(loop)}
 loop();window.__g={frame};
 }
 </script>

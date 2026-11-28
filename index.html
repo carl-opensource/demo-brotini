@@ -296,7 +296,7 @@ d2=DD($("#ddS2"),SH.map(s=>s[0]),SH[0][0],(v,i)=>showS(i),SH.map(s=>s[1].split("
 $("#ddS2").querySelector(".ddl").style.cssText+="top:auto;bottom:calc(100% + 6px);transform-origin:bottom";
 showS(0);
 
-$("#sh").innerHTML=[1,0,2,3,4].map((i,k)=>{const s=SH[i];return `<a class="sr rv ${k===4?"w":""}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Brotini "+s[0]+" "+s[1])}" target="_blank" rel="noopener"><img src="img/${s[2]}.webp" alt="Showroom ${s[0]}" loading="lazy"><div><h3>${s[0]}</h3><p>${s[1]}</p></div></a>`}).join("");
+$("#sh").innerHTML=[1,0,2,3,4].map((i,k)=>{const s=SH[i];return `<a class="sr rv" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Brotini "+s[0]+" "+s[1])}" target="_blank" rel="noopener"><img src="img/${s[2]}.webp" alt="Showroom ${s[0]}" loading="lazy"><div><h3>${s[0]}</h3><p>${s[1]}</p></div></a>`}).join("");
 
 const BRS=["Tutti","Volkswagen","Audi","Škoda"];
 $("#tabs").innerHTML=BRS.map((b,i)=>`<button aria-pressed="${i===0}">${b}</button>`).join("");

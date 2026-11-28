@@ -403,7 +403,7 @@ for(let i=0;i<7;i++){const w=2+rnd()*4,h=1.5+rnd()*3,d=2+rnd()*3;const b=new THR
 const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<700;i++)dp.push((rnd()-.5)*50,rnd()*24,(rnd()-.5)*40);dg.setAttribute("position",new THREE.Float32BufferAttribute(dp,3));
 const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.09,transparent:true,opacity:.7,depthWrite:false}));scene.add(dots);
 let W=0,H=0;
-function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,H*.12,W,H);else cam.setViewOffset(W,H,-W*.035,0,W,H);cam.updateProjectionMatrix()}
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,-H*.24,W,H);else cam.setViewOffset(W,H,-W*.035,0,W,H);cam.updateProjectionMatrix()}
 addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
@@ -411,7 +411,7 @@ const t0=performance.now();let last=t0;const cp=new THREE.Vector3(0,30,80),cl=ne
 function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
  const i=window.__s||0;const tgt=-i/5*Math.PI*2+Math.sin(t*.35)*.16-.18;let d=tgt-rot;d=Math.atan2(Math.sin(d),Math.cos(d));rot+=d*Math.min(1,dt*2.4);stele.rotation.y=rot;
  const intro=Math.min(1,t/4),e=1-Math.pow(1-intro,3);
- const dist=mob()?58:40;cp.set(5+mx*3,(mob()?11:8.5)+(1-e)*18-my*1.5,dist+(1-e)*30);cl.set(0,mob()?9:7.6,0);
+ const dist=mob()?80:40;cp.set(5+mx*3,(mob()?11:8.5)+(1-e)*18-my*1.5,dist+(1-e)*30);cl.set(0,mob()?9:7.6,0);
  cam.position.copy(cp);cam.lookAt(cl);
  dots.rotation.y=t*.02;dots.position.y=Math.sin(t*.3)*.3;
  R.render(scene,cam)}function loop(){if(vis)frame();requestAnimationFrame(loop)}

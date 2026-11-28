@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brotini · Massa e La Spezia (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Brotini S.p.A., realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--marble:#ECEDEC;--marble2:#DFE1E0;--vein:#2B2F33;--night:#14263A;--night2:#0E1C2B;--brass:#A88A55;--muted:#5E656B;--line:rgba(43,47,51,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,system-ui,sans-serif;background:var(--marble);color:var(--vein);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--night);outline-offset:3px;border-radius:4px}
+.g{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02}
+.demo{background:var(--night2);color:#b9c4cd;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo b{color:#fff;font-weight:600}.demo a{color:#d9c08f}
+.top{position:sticky;top:0;z-index:40;background:rgba(236,237,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:13px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:Gloock;font-weight:400;font-size:26px;letter-spacing:.01em}
+.logo span{font-size:11.5px;color:var(--muted);margin-top:4px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-size:14.5px;padding:9px 13px;border-radius:999px}
+.nav a:hover{background:var(--marble2)}
+.nav .wa{background:var(--night);color:#fff;font-weight:600}.nav .wa:hover{background:var(--night2)}
+@media(max-width:880px){.nav a:not(.wa){display:none}}
+
+.hero{position:relative;max-width:1320px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,44px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;min-height:calc(100vh - 92px)}
+.hero h1{font-size:clamp(48px,6.2vw,98px)}
+.hero .lead{margin-top:22px;font-size:clamp(16px,1.3vw,19px);color:#454c52;max-width:470px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
+.btn.n{background:var(--night);color:#fff}.btn.n:hover{background:var(--night2)}
+.btn.l{border-color:var(--vein)}.btn.l:hover{background:var(--vein);color:#fff}
+.btn svg{width:18px;height:18px}
+.mono{position:relative;height:min(720px,80vh);min-height:460px}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.face{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-between;align-items:end;gap:14px;pointer-events:none}
+.face .t{font-family:Gloock;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.face .a{font-size:13.5px;color:var(--muted);margin-top:6px}
+.dots{display:flex;gap:6px;pointer-events:auto}
+.dots button{width:34px;height:4px;border:0;border-radius:3px;background:rgba(43,47,51,.18);padding:0}
+.dots button.on{background:var(--night)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.mono{height:480px}}
+
+.numbers{background:var(--night);color:#fff}
+.numbers .in{max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(16px,4vw,44px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.numbers p.big{font-family:Gloock;font-size:clamp(30px,3.6vw,54px);line-height:1.12}
+.numbers p.big em{font-style:normal;color:#d9c08f}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.nums div{padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.nums b{font-family:Gloock;font-weight:400;font-size:clamp(34px,3.4vw,50px);display:block;line-height:1}
+.nums span{font-size:14px;color:#aebbc6}
+@media(max-width:900px){.numbers .in{grid-template-columns:1fr}}
+
+.sec{max-width:1320px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
+.sec h2{font-size:clamp(40px,5vw,78px);max-width:860px}
+.sub{margin-top:16px;max-width:600px;font-size:clamp(16px,1.3vw,18.5px);color:#454c52}
+/* strata timeline */
+.strata{margin-top:52px;display:flex;flex-direction:column}
+.layer{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;padding:16px 22px;border-radius:2px;position:relative;overflow:hidden;cursor:default;transition:padding .35s}
+.layer::before{content:"";position:absolute;inset:0;background:var(--bg);opacity:1;z-index:-1}
+.layer:hover{padding-top:24px;padding-bottom:24px}
+.layer .y{font-family:Gloock;font-size:30px;line-height:1}
+.layer p{font-size:15.5px}
+.layer.dark{color:#fff}
+@media(max-width:600px){.layer{grid-template-columns:70px 1fr;gap:14px;padding:14px}.layer .y{font-size:22px}}
+/* sedi */
+.sedi{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:50px}
+.sede{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sede.w{grid-column:span 3}
+.sede img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.sede div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px}
+.sede h3{font-family:Gloock;font-weight:400;font-size:25px;line-height:1.1}
+.sede span{font-size:14px;color:var(--muted)}
+.sede a{margin-top:8px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--night)}
+@media(max-width:1000px){.sede,.sede.w{grid-column:span 3}}
+@media(max-width:640px){.sedi{grid-template-columns:1fr}.sede,.sede.w{grid-column:auto}}
+/* gallery */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 min(420px,80vw);scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#fff}
+.rail figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:rgba(43,47,51,.2);border-radius:6px}
+/* territory */
+.terr{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--vein);margin-top:44px}
+.terr div{padding:20px 16px 20px 0;border-bottom:1px solid var(--line)}
+.terr b{display:block;font-family:Gloock;font-weight:400;font-size:22px;line-height:1.15}
+.terr span{font-size:14px;color:var(--muted)}
+@media(max-width:800px){.terr{grid-template-columns:1fr 1fr}}
+/* whatsapp */
+.wa{background:var(--night);color:#fff}
+.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.wa .sub{color:#b9c4cd}
+.card{background:var(--night2);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.card .lb{font-size:13px;color:#9fb0bd;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:9px 14px;font-size:14.5px}
+.chips button.on{background:#ECEDEC;color:var(--vein);border-color:#ECEDEC;font-weight:600}
+.bub{background:#DCF8C6;color:#111b21;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+.wa .btn.n{background:#d9c08f;color:#1d1a14}.wa .btn.n:hover{background:#e6d0a3}
+@media(max-width:900px){.wa .sec{grid-template-columns:1fr}}
+footer{background:var(--night2);color:#93a3b0;font-size:13.5px}
+footer .in{max-width:1320px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff;font-weight:600}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Brotini S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Foto, storia e dati dal sito attuale.</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#top"><b>Brotini</b><span>Massa · La Spezia · dal 1962</span></a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">La storia</a><a href="#sedi">Sedi</a><a href="#auto">Auto</a><a href="tel:+390585836111">0585 836111</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1 class="g rv">Volkswagen, Audi e Škoda nella terra del marmo.</h1>
+    <p class="lead rv">Dal 1962 Brotini accompagna Massa, Carrara e La Spezia: cinque showroom, officina, carrozzeria e usato garantito, con Omoda | Jaecoo e Lepas tra le novità.</p>
+    <div class="btns rv">
+      <a class="btn n" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn l" href="#sedi">Le cinque sedi</a>
+    </div>
+  </div>
+  <div class="mono rv" aria-label="Le sedi Brotini su un blocco di marmo: trascina per ruotarlo">
+    <canvas id="gl"></canvas>
+    <div class="face"><div><div class="t" id="fT">Audi</div><div class="a" id="fA">Via degli Unni, Massa</div></div><div class="dots" id="dots"></div></div>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="in">
+    <p class="big rv">Da piccola officina di paese a uno dei più grandi concessionari della Toscana: <em>oltre 60.000 auto nuove</em> consegnate.</p>
+    <div class="nums rv">
+      <div><b>1962</b><span>la fondazione, con Emilio Brotini</span></div>
+      <div><b>90+</b><span>persone in squadra</span></div>
+      <div><b>8.500</b><span>mq coperti</span></div>
+      <div><b>13.000</b><span>mq scoperti</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="storia">
+  <h2 class="g rv">Sessant'anni, strato dopo strato.</h2>
+  <p class="sub rv">Come le cave delle Apuane, la storia di Brotini si legge a strati: ogni anno un salone, un marchio, un servizio in più.</p>
+  <div class="strata rv" id="strata"></div>
+</section>
+
+<section class="sec" id="sedi" style="padding-top:0">
+  <h2 class="g rv">Cinque showroom, un solo numero.</h2>
+  <p class="sub rv">Per tutte le sedi chiami lo 0585 836111, oppure scrivi su WhatsApp al 378 301 8624.</p>
+  <div class="sedi">
+    <article class="sede w rv"><img src="img/i42.jpg" alt="Showroom Volkswagen Brotini a Massa" loading="lazy"><div><h3>Volkswagen</h3><span>Via Aurelia Ovest 157, Massa</span><a href="mailto:lead.vw@brotini.it">lead.vw@brotini.it</a></div></article>
+    <article class="sede w rv"><img src="img/i41.jpg" alt="Sede Audi Brotini a Massa" loading="lazy"><div><h3>Audi</h3><span>Via degli Unni, Massa</span><a href="mailto:lead.audi@brotini.it">lead.audi@brotini.it</a></div></article>
+    <article class="sede rv"><img src="img/i43.jpg" alt="Showroom Škoda Brotini" loading="lazy"><div><h3>Škoda</h3><span>Via Aurelia Ovest 157, Massa</span><a href="mailto:lead.skoda@brotini.it">lead.skoda@brotini.it</a></div></article>
+    <article class="sede rv"><img src="img/i44.jpg" alt="Audi Prima Scelta plus a La Spezia" loading="lazy"><div><h3>Audi Prima Scelta :plus</h3><span>Via Privata O.T.O. 39, La Spezia</span><a href="mailto:lead.audi@brotini.it">lead.audi@brotini.it</a></div></article>
+    <article class="sede rv"><img src="img/i45.jpg" alt="Showroom Omoda Jaecoo Brotini" loading="lazy"><div><h3>Omoda | Jaecoo</h3><span>Via degli Oliveti 42, Massa</span><a href="#whatsapp">Scrivici</a></div></article>
+  </div>
+</section>
+
+<section class="sec" id="auto" style="padding-top:0">
+  <h2 class="g rv">In salone adesso.</h2>
+  <div class="rail rv">
+    <figure><img src="img/i17.jpg" alt="Volkswagen Golf" loading="lazy"><figcaption>Volkswagen Golf</figcaption></figure>
+    <figure><img src="img/i16.jpg" alt="Volkswagen T-Cross" loading="lazy"><figcaption>Volkswagen T-Cross</figcaption></figure>
+    <figure><img src="img/i20.jpg" alt="Volkswagen Tiguan" loading="lazy"><figcaption>Nuova Volkswagen Tiguan</figcaption></figure>
+    <figure><img src="img/i27.jpg" alt="Audi A5 Avant" loading="lazy"><figcaption>Audi A5 Avant</figcaption></figure>
+    <figure><img src="img/i28.jpg" alt="Audi A3 Allstreet" loading="lazy"><figcaption>Audi A3 Allstreet</figcaption></figure>
+    <figure><img src="img/i36.jpg" alt="Škoda Fabia" loading="lazy"><figcaption>Škoda Fabia</figcaption></figure>
+    <figure><img src="img/i37.jpg" alt="Škoda Karoq" loading="lazy"><figcaption>Škoda Karoq</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <h2 class="g rv">Fianco a fianco con il territorio.</h2>
+  <div class="terr rv">
+    <div><b>Carrarese Calcio</b><span>sport</span></div>
+    <div><b>Spezia Calcio</b><span>sport</span></div>
+    <div><b>Tennis Club Italia Forte dei Marmi</b><span>sport</span></div>
+    <div><b>Fondazione Monasterio</b><span>ricerca sulle malattie del cuore</span></div>
+  </div>
+</section>
+
+<section class="wa" id="whatsapp">
+  <div class="sec">
+    <div><h2 class="g">Scrivi a Brotini, ti risponde la persona giusta.</h2><p class="sub">Scegli il marchio e cosa ti serve: il messaggio arriva al WhatsApp di Brotini Concessionaria già pronto.</p></div>
+    <div class="card">
+      <div class="lb">Marchio</div><div class="chips" id="cB"><button class="on">Volkswagen</button><button>Audi</button><button>Škoda</button><button>Omoda | Jaecoo</button><button>Lepas</button></div>
+      <div class="lb">Mi serve</div><div class="chips" id="cW"><button class="on">un preventivo</button><button>un test drive</button><button>un appuntamento in officina</button><button>una valutazione del mio usato</button></div>
+      <div class="bub" id="bub"></div>
+      <a class="btn n" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Brotini S.p.A.</b><br>P.IVA 00268050457 · Massa (MS)<br>info@brotini.it</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+const FACES=[["Audi","Via degli Unni, Massa","i41.jpg"],["Volkswagen","Via Aurelia Ovest 157, Massa","i42.jpg"],["Škoda","Via Aurelia Ovest 157, Massa","i43.jpg"],["Audi Prima Scelta :plus","Via Privata O.T.O. 39, La Spezia","i44.jpg"],["Omoda | Jaecoo","Via degli Oliveti 42, Massa","i45.jpg"]];
+const TL=[[1962,"Fondazione dell'azienda, da una piccola officina di paese."],[1973,"Primo ampliamento, con il nuovo salone di vendita."],[1991,"Ristrutturazione della sede storica di via Aurelia: un'esposizione di 1.300 mq."],[1993,"Arriva il mandato Škoda."],[2001,"Centro Usato e concessionaria Škoda di Carrara."],[2003,"Nuovo showroom Volkswagen di 800 mq in via Aurelia a Massa."],[2005,"La sede esclusiva Audi in via degli Unni."],[2008,"La sede Audi di La Spezia."],[2016,"La nuova sede Škoda in via Aurelia."],[2019,"Centro logistico con carrozzeria dedicata."],[2020,"Piattaforma e-commerce su brotini.it."],[2021,"Audi Prima Scelta :plus e Service Audi a La Spezia, servizio di acquisto usato."],[2025,"Mandato Omoda | Jaecoo per la provincia di Massa Carrara."]];
+const strata=document.getElementById("strata");
+strata.innerHTML=TL.map(([y,t],i)=>{const k=i/(TL.length-1);const c=`hsl(205 ${12+k*18}% ${88-k*72}%)`;return `<div class="layer${k>.5?" dark":""}" style="--bg:${c}"><div class="y">${y}</div><p>${t}</p></div>`;}).join("");
+let brand="Volkswagen",need="un preventivo";
+function upd(){const t=`Salve, vorrei ${need} per ${brand}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393783018624?text="+encodeURIComponent(t);}
+[["cB",v=>brand=v],["cW",v=>need=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));s(b.textContent);upd();}));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl"),fT=document.getElementById("fT"),fA=document.getElementById("fA"),dots=document.getElementById("dots");
+let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){}
+if(r){
+r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const N=FACES.length,H=3.4,AP=1.18; // face width from apothem
+const W=2*AP*Math.tan(Math.PI/N);
+const marble=`
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+vec3 marble(vec2 p,float seed){float t=fbm(p*1.6+seed);float v=abs(sin((p.x*1.2+p.y*2.4+t*5.5)*1.7));
+ float vein=pow(1.-v,26.)*.75+pow(1.-abs(sin((p.x*3.1-p.y*1.3+fbm(p*3.+seed*2.)*4.)*2.)),40.)*.35;
+ vec3 base=mix(vec3(.93,.935,.93),vec3(.86,.87,.87),fbm(p*.8+seed));return mix(base,vec3(.32,.34,.36),clamp(vein,0.,1.));}`;
+const faceVS=`varying vec2 vUv;varying vec3 vN;varying vec3 vW;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const faceFS=`uniform sampler2D uTex;uniform float uAsp;uniform float uSeed;uniform float uFocus;varying vec2 vUv;varying vec3 vN;varying vec3 vW;${marble}
+ void main(){vec3 col=marble(vW.xy*vec2(1.,.8)+vec2(uSeed*3.,0.),uSeed);
+  vec2 m=vec2(.11,.2);vec2 q=(vUv-m)/(1.-2.*m);
+  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec2 uv=q;
+    uv.x=(uv.x-.5)*uAsp+.5;
+    vec3 ph=texture2D(uTex,uv).rgb;ph=mix(ph,vec3(dot(ph,vec3(.3,.59,.11))),.35*(1.-uFocus));col=ph;}
+  float edge=min(min(q.x,1.-q.x),min(q.y,1.-q.y));float groove=smoothstep(-.012,-.004,edge)*(1.-smoothstep(-.004,0.,edge));col*=1.-groove*.35;
+  float l=.62+.38*max(dot(vN,normalize(vec3(.4,.5,1.))),0.);gl_FragColor=vec4(col*l,1.);}`;
+const capFS=`varying vec2 vUv;varying vec3 vN;varying vec3 vW;uniform float uSeed;${marble}void main(){vec3 c=marble(vW.xz*1.3,uSeed);float l=.75+.25*max(dot(vN,vec3(0,1,0)),0.);gl_FragColor=vec4(c*l,1.);}`;
+const block=new THREE.Group();scene.add(block);
+const loader=new THREE.TextureLoader();const mats=[];
+FACES.forEach((f,i)=>{
+ const insetAsp=(W*(1-.22))/(H*(1-.4));
+ const m=new THREE.ShaderMaterial({uniforms:{uTex:{value:null},uAsp:{value:.5},uSeed:{value:i*1.7},uFocus:{value:0}},vertexShader:faceVS,fragmentShader:faceFS});
+ loader.load("img/"+f[2],tex=>{tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;m.uniforms.uTex.value=tex;m.uniforms.uAsp.value=insetAsp/(tex.image.width/tex.image.height);});
+ mats.push(m);
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(W,H),m);const a=i/N*Math.PI*2;
+ p.position.set(Math.sin(a)*AP,0,Math.cos(a)*AP);p.rotation.y=a;block.add(p);
+});
+const capM=new THREE.ShaderMaterial({uniforms:{uSeed:{value:4.2}},vertexShader:faceVS,fragmentShader:capFS});
+const R=AP/Math.cos(Math.PI/N);
+const top=new THREE.Mesh(new THREE.CircleGeometry(R,N,Math.PI/N*0+Math.PI/2-Math.PI/N),capM);top.rotation.x=-Math.PI/2;top.rotation.z=0;top.position.y=H/2;
+const cyl=new THREE.CylinderGeometry(R,R,.001,N);const capT=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.02,N,1,false,Math.PI/N),capM);capT.position.y=H/2;block.add(capT);
+const capB=capT.clone();capB.position.y=-H/2;block.add(capB);
+// plinth shadow
+const sc=document.createElement("canvas");sc.width=sc.height=128;const x=sc.getContext("2d");const gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(20,38,58,.35)");gr.addColorStop(1,"rgba(20,38,58,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(R*4,R*2.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2-.01;scene.add(shadow);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=w<560?11.5:9.6;cam.position.set(0,.6,d);cam.lookAt(0,-.1,0);}
+addEventListener("resize",resize);resize();
+FACES.forEach((f,i)=>{const b=document.createElement("button");b.setAttribute("aria-label",f[0]);b.onclick=()=>go(i);dots.appendChild(b);});
+const step=Math.PI*2/N;let rot=0,target=0,drag=false,lx=0,idle=0,cur=-1;
+function go(i){const k=Math.round(target/step);let base=((-k)%N+N)%N;let d=i-base;if(d>N/2)d-=N;if(d<-N/2)d+=N;target-=d*step;idle=0;}
+canvas.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(!drag)return;target+=(e.clientX-lx)*.008;lx=e.clientX;idle=0;});
+const end=()=>{if(drag){drag=false;target=Math.round(target/step)*step;}};canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+const clock=new THREE.Clock();
+function frame(){const dt=Math.min(.05,clock.getDelta());idle+=dt;
+ if(!drag&&!reduce&&idle>5){target-=step;idle=0;}
+ rot+=(target-rot)*(reduce?1:.07);block.rotation.y=rot;block.position.y=reduce?0:Math.sin(clock.elapsedTime*.6)*.04;
+ const idx=((Math.round(-rot/step)%N)+N)%N;
+ mats.forEach((m,i)=>{m.uniforms.uFocus.value+=((i===idx?1:0)-m.uniforms.uFocus.value)*.08;});
+ if(idx!==cur){cur=idx;fT.textContent=FACES[idx][0];fA.textContent=FACES[idx][1];[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx));}
+ r.render(scene,cam);requestAnimationFrame(frame);}
+frame();
+}
+</script>
+</body>
+</html>
